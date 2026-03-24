@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🇸🇪 Svensk Godis Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #d63384;
+    --pink-light: #fff0f6;
+    --pink-mid: #f9c2d8;
+    --bg: #fff8fb;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text-2: #555;
+    --text-3: #999;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a0d12;
+      --surface: #261019;
+      --border: rgba(255,255,255,0.1);
+      --border-mid: rgba(255,255,255,0.2);
+      --text: #f5e6ec;
+      --text-2: #c0909f;
+      --text-3: #7a5060;
+      --pink-light: #3a0a20;
+    }
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* HEADER */
+  .header { text-align: center; margin-bottom: 1.5rem; }
+  .header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.1rem;
+    color: var(--pink);
+    line-height: 1.2;
+  }
+  .header p { font-size: 0.85rem; color: var(--text-3); margin-top: 5px; }
+
+  /* SUMMARY */
+  .summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .sum-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .sum-e { font-size: 1.2rem; }
+  .sum-n { font-size: 1.3rem; font-weight: 700; color: var(--pink); line-height: 1.1; margin-top: 2px; }
+  .sum-l { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-top: 2px; }
+
+  /* ADD CARD */
+  .add-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .add-card-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    margin-bottom: 0.8rem;
+  }
+  .candy-input {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .candy-input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(214,51,132,0.12); }
+
+  .star-row { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+  .star-row label { font-size: 0.82rem; font-weight: 600; color: var(--text-2); }
+  .stars { display: flex; gap: 4px; }
+  .star {
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+    user-select: none;
+    opacity: 0.2;
+    line-height: 1;
+    color: var(--pink);
+  }
+  .star.lit { opacity: 1; }
+  .star:hover { transform: scale(1.2); }
+
+  .note-input {
+    width: 100%;
+    padding: 0.5rem 0.85rem;
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    resize: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .note-input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(214,51,132,0.12); }
+
+  .add-btn {
+    width: 100%;
+    margin-top: 0.8rem;
+    padding: 0.65rem;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .add-btn:hover { background: #c02674; transform: translateY(-1px); }
+  .add-btn:active { transform: scale(0.98); }
+  .add-btn:disabled { background: var(--border); color: var(--text-3); cursor: not-allowed; transform: none; }
+
+  /* LIST CONTROLS */
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .list-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+  .sort-select {
+    font-size: 0.72rem;
+    font-family: 'Nunito', sans-serif;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+
+  .filters { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 4px 13px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .filter-btn.active { background: var(--pink); color: white; border-color: var(--pink); }
+  .filter-btn:hover:not(.active) { border-color: var(--pink); color: var(--pink); }
+
+  /* CANDY ITEMS */
+  .empty {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 0.85rem;
+  }
+  .empty-e { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+  .candy-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: slideIn 0.2s ease;
+  }
+  @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+  .rank-badge {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .item-body { flex: 1; min-width: 0; }
+  .item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .item-name { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .item-stars { font-size: 0.88rem; letter-spacing: -1px; color: var(--pink); }
+  .item-score {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--pink);
+    background: var(--pink-light);
+    border-radius: 12px;
+    padding: 2px 8px;
+  }
+  .item-note { font-size: 0.78rem; color: var(--text-2); margin-top: 3px; font-style: italic; }
+  .item-date { font-size: 0.67rem; color: var(--text-3); margin-top: 3px; }
+
+  .item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-3);
+    font-size: 0.85rem;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.1s;
+  }
+  .icon-btn:hover { background: var(--pink-light); color: var(--pink); }
+
+  /* CONFETTI */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall 1.3s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity:1; top:-10px; }
+    100% { opacity:0; top:100vh; transform:rotate(720deg) translateX(var(--drift)); }
+  }
+
+  /* FOOTER */
+  .footer { text-align: center; margin-top: 2.5rem; font-size: 0.72rem; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>🇸🇪 Svensk Godis Guide</h1>
+    <p>Your personal Swedish candy rating journal</p>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-e">🍬</div>
+      <div class="sum-n" id="s-tried">0</div>
+      <div class="sum-l">Tried</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-e">⭐</div>
+      <div class="sum-n" id="s-avg">—</div>
+      <div class="sum-l">Avg rating</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-e">🏆</div>
+      <div class="sum-n" id="s-top">—</div>
+      <div class="sum-l">Favourite</div>
+    </div>
+  </div>
+
+  <div class="add-card">
+    <div class="add-card-title">Add a candy</div>
+    <input class="candy-input" id="candy-name" placeholder="Candy name, e.g. Skivor, Polly, Ahlgrens bilar…" maxlength="60" />
+    <div class="star-row">
+      <label>Rating</label>
+      <div class="stars" id="star-picker">
+        <span class="star" data-v="1">★</span>
+        <span class="star" data-v="2">★</span>
+        <span class="star" data-v="3">★</span>
+        <span class="star" data-v="4">★</span>
+        <span class="star" data-v="5">★</span>
+      </div>
+    </div>
+    <textarea class="note-input" id="candy-note" placeholder="Notes (optional) — e.g. 'tastes like liquorice but sweeter'" rows="2"></textarea>
+    <button class="add-btn" id="add-btn" disabled>Write a name + pick a rating</button>
+  </div>
+
+  <div class="list-header">
+    <div class="list-title" id="list-count">All candies</div>
+    <select class="sort-select" id="sort-select">
+      <option value="newest">Recently added</option>
+      <option value="rating-hi">Highest rating</option>
+      <option value="rating-lo">Lowest rating</option>
+      <option value="alpha">A–Z</option>
+    </select>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-f="all">All</button>
+    <button class="filter-btn" data-f="5">★★★★★</button>
+    <button class="filter-btn" data-f="4">★★★★</button>
+    <button class="filter-btn" data-f="3">★★★</button>
+    <button class="filter-btn" data-f="2">★★</button>
+    <button class="filter-btn" data-f="1">★</button>
+  </div>
+
+  <div id="candy-list"></div>
+
+  <div class="footer">Made with 🍬 — ratings saved in your browser</div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('sv-godis-v2') || '[]');
+  let chosenRating = 0;
+  let activeFilter = 'all';
+
+  function save() { try { localStorage.setItem('sv-godis-v2', JSON.stringify(items)); } catch(e) {} }
+
+  function starsHtml(n) {
+    return Array.from({length:5}, (_,i) =>
+      `<span style="opacity:${i<n?1:0.18}">${'★'}</span>`
+    ).join('');
+  }
+
+  function renderStars(val) {
+    document.querySelectorAll('#star-picker .star').forEach(s => {
+      s.classList.toggle('lit', parseInt(s.dataset.v) <= val);
+    });
+  }
+
+  document.querySelectorAll('#star-picker .star').forEach(s => {
+    s.addEventListener('mouseenter', () => renderStars(parseInt(s.dataset.v)));
+    s.addEventListener('mouseleave', () => renderStars(chosenRating));
+    s.addEventListener('click', () => {
+      chosenRating = parseInt(s.dataset.v);
+      renderStars(chosenRating);
+      updateAddBtn();
+    });
+  });
+
+  const nameInput = document.getElementById('candy-name');
+  nameInput.addEventListener('input', updateAddBtn);
+  nameInput.addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('candy-note').focus(); });
+
+  function updateAddBtn() {
+    const btn = document.getElementById('add-btn');
+    const hasName = nameInput.value.trim().length > 0;
+    const hasRating = chosenRating > 0;
+    if (hasName && hasRating) {
+      btn.disabled = false;
+      btn.textContent = 'Save rating 🍬';
+    } else if (!hasName && !hasRating) {
+      btn.disabled = true;
+      btn.textContent = 'Write a name + pick a rating';
+    } else if (!hasName) {
+      btn.disabled = true;
+      btn.textContent = 'Write a name…';
+    } else {
+      btn.disabled = true;
+      btn.textContent = 'Pick a rating ★';
+    }
+  }
+
+  document.getElementById('add-btn').addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    if (!name || !chosenRating) return;
+    const note = document.getElementById('candy-note').value.trim();
+    items.unshift({
+      id: Date.now().toString(),
+      name, rating: chosenRating, note,
+      date: new Date().toLocaleDateString('en-GB')
+    });
+    save(); render();
+    nameInput.value = '';
+    document.getElementById('candy-note').value = '';
+    chosenRating = 0;
+    renderStars(0);
+    updateAddBtn();
+    spawnConfetti();
+    const btn = document.getElementById('add-btn');
+    btn.textContent = '✓ Saved!';
+    btn.style.background = '#1a7a4a';
+    setTimeout(() => { btn.style.background = ''; updateAddBtn(); }, 1400);
+    nameInput.focus();
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      activeFilter = b.dataset.f;
+      document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      render();
+    });
+  });
+
+  document.getElementById('sort-select').addEventListener('change', render);
+
+  function deleteItem(id) {
+    if (!confirm('Remove this candy?')) return;
+    items = items.filter(x => x.id !== id);
+    save(); render();
+  }
+
+  function spawnConfetti() {
+    const container = document.getElementById('confetti');
+    const colors = ['#d63384','#f9c2d8','#ffd6e0','#ff85c2','#ffe066','#b5ead7','#ffc3a0'];
+    for (let i = 0; i < 32; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.setProperty('--drift', (Math.random() - 0.5) * 90 + 'px');
+      p.style.animationDelay = (Math.random() * 0.4) + 's';
+      p.style.animationDuration = (0.9 + Math.random() * 0.6) + 's';
+      if (Math.random() > 0.5) p.style.borderRadius = '50%';
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }
+  }
+
+  function render() {
+    const sort = document.getElementById('sort-select').value;
+    let list = [...items];
+    if (activeFilter !== 'all') list = list.filter(x => x.rating === parseInt(activeFilter));
+
+    if (sort === 'rating-hi') list.sort((a,b) => b.rating - a.rating || b.id - a.id);
+    else if (sort === 'rating-lo') list.sort((a,b) => a.rating - b.rating || b.id - a.id);
+    else if (sort === 'alpha') list.sort((a,b) => a.name.localeCompare(b.name));
+    else list.sort((a,b) => b.id - a.id);
+
+    // stats
+    document.getElementById('s-tried').textContent = items.length;
+    if (items.length) {
+      const avg = items.reduce((s,x) => s + x.rating, 0) / items.length;
+      document.getElementById('s-avg').textContent = avg.toFixed(1);
+      const top = [...items].sort((a,b) => b.rating - a.rating)[0];
+      document.getElementById('s-top').textContent = top.name.length > 9 ? top.name.slice(0,8) + '…' : top.name;
+    } else {
+      document.getElementById('s-avg').textContent = '—';
+      document.getElementById('s-top').textContent = '—';
+    }
+
+    document.getElementById('list-count').textContent = list.length === items.length
+      ? `${items.length} candies`
+      : `${list.length} of ${items.length} candies`;
+
+    const el = document.getElementById('candy-list');
+    if (list.length === 0) {
+      el.innerHTML = items.length === 0
+        ? `<div class="empty"><span class="empty-e">🍭</span>No candies yet!<br>Add your first one above.</div>`
+        : `<div class="empty"><span class="empty-e">🔍</span>None with that rating.</div>`;
+      return;
+    }
+
+    const byRating = [...items].sort((a,b) => b.rating - a.rating);
+    el.innerHTML = list.map(item => {
+      const rank = byRating.findIndex(x => x.id === item.id) + 1;
+      const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '#' + rank;
+      return `<div class="candy-item">
+        <div class="rank-badge">${medal}</div>
+        <div class="item-body">
+          <div class="item-top">
+            <span class="item-name">${escHtml(item.name)}</span>
+            <span class="item-stars">${starsHtml(item.rating)}</span>
+            <span class="item-score">${item.rating}/5</span>
+          </div>
+          ${item.note ? `<div class="item-note">"${escHtml(item.note)}"</div>` : ''}
+          <div class="item-date">Tried ${item.date}</div>
+        </div>
+        <div class="item-actions">
+          <button class="icon-btn" onclick="deleteItem('${item.id}')" title="Remove">✕</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  render();
+</script>
+</body>
+</html>
